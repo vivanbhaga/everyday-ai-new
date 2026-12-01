@@ -1,0 +1,757 @@
+
+/* ==========================================
+   EVERYDAY AI - FUTURISTIC PREMIUM DESIGN
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #172033;
+
+    /* FUTURISTIC LIGHT BACKGROUND */
+    background:
+        radial-gradient(ellipse at 10% 15%, rgba(0, 140, 255, 0.15), transparent 38%),
+        radial-gradient(ellipse at 90% 45%, rgba(130, 80, 255, 0.13), transparent 40%),
+        radial-gradient(ellipse at 45% 95%, rgba(0, 200, 255, 0.10), transparent 40%),
+        linear-gradient(135deg, #f8fbff, #edf4ff, #f8f5ff);
+
+    background-attachment: fixed;
+    background-size: cover;
+    transition: background 0.4s, color 0.4s;
+}
+
+/* ==========================================
+   HEADER AND LOGO
+========================================== */
+
+header {
+    min-height: 110px;
+    padding: 12px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #dce8fa;
+}
+
+.logo {
+    width: 155px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-shrink: 0;
+}
+
+.logo img {
+    width: 100%;
+    height: 100%;
+    max-width: 155px;
+    max-height: 100px;
+    object-fit: contain;
+}
+
+/* ==========================================
+   NAVIGATION
+========================================== */
+
+nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: #172033;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #168cff;
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #1769e0;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #008cff;
+    box-shadow: 0 0 18px rgba(0, 140, 255, 0.35);
+}
+
+/* ==========================================
+   HERO BACKGROUND
+========================================== */
+
+.hero {
+    text-align: center;
+    padding: 85px 20px;
+
+    background:
+        radial-gradient(circle at 50% 50%, rgba(0,140,255,0.12), transparent 65%),
+        linear-gradient(135deg, rgba(232,241,255,0.65), rgba(244,234,255,0.65));
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #536078;
+}
+
+/* ==========================================
+   SEARCH
+========================================== */
+
+.search {
+    margin-top: 25px;
+}
+
+.search input {
+    padding: 12px;
+    width: 250px;
+    max-width: 65%;
+    border: 1px solid #ccd5e2;
+    border-radius: 8px;
+}
+
+/* ==========================================
+   SECTIONS
+========================================== */
+
+.section {
+    padding: 55px 5%;
+    text-align: center;
+}
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+/* ==========================================
+   SERVICE CARDS
+========================================== */
+
+.card,
+.tool-card {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(190,210,245,0.8);
+    border-radius: 14px;
+    padding: 25px;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.card:hover,
+.tool-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,100,255,0.16);
+}
+
+.card h3,
+.tool-card h3 {
+    color: #1769e0;
+    margin-bottom: 12px;
+}
+
+.card p,
+.tool-card p {
+    color: #536078;
+    line-height: 1.6;
+}
+
+.card button {
+    margin-top: 15px;
+}
+
+/* ==========================================
+   AI CENTRAL
+========================================== */
+
+.ai-section {
+    background: rgba(215,230,255,0.25);
+}
+
+.chat-box {
+    max-width: 650px;
+    margin: 25px auto;
+    background: rgba(255,255,255,0.92);
+    padding: 20px;
+    border-radius: 14px;
+    border: 1px solid #dce4f0;
+    text-align: left;
+}
+
+.chat-messages {
+    height: 260px;
+    overflow-y: auto;
+    padding: 10px;
+    background: #f7f9fc;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.message {
+    padding: 12px;
+    border-radius: 10px;
+    margin: 10px 0;
+    max-width: 90%;
+    line-height: 1.5;
+}
+
+.user-message {
+    background: #dceaff;
+    margin-left: auto;
+}
+
+.bot-message {
+    background: #e9edf4;
+    color: #172033;
+}
+
+.chat-input {
+    display: flex;
+    gap: 8px;
+}
+
+.chat-input input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #ccd5e2;
+    border-radius: 8px;
+}
+
+/* ==========================================
+   AI TOOLS
+========================================== */
+
+.tool-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    max-width: 1000px;
+    margin: 25px auto;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer {
+    background: rgba(220,235,255,0.45);
+    text-align: center;
+    padding: 25px;
+}
+
+/* ==========================================
+   PREMIUM DARK MODE BACKGROUND
+========================================== */
+
+body.dark {
+    background:
+        radial-gradient(ellipse at 15% 20%, rgba(0,115,255,0.28), transparent 38%),
+        radial-gradient(ellipse at 85% 45%, rgba(130,0,255,0.25), transparent 40%),
+        radial-gradient(ellipse at 45% 95%, rgba(0,200,255,0.12), transparent 40%),
+        linear-gradient(135deg, #030611, #091329, #080817);
+
+    background-attachment: fixed;
+    color: #ffffff;
+}
+
+body.dark header {
+    background: rgba(5,12,29,0.88);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #1c3155;
+}
+
+body.dark nav a {
+    color: #ffffff;
+}
+
+body.dark .hero,
+body.dark .section,
+body.dark .ai-section,
+body.dark footer {
+    background: transparent;
+    color: white;
+}
+
+body.dark .hero {
+    background:
+        radial-gradient(circle at 50% 50%, rgba(0,140,255,0.15), transparent 65%);
+}
+
+body.dark .card h3,
+body.dark .tool-card h3 {
+    color: #d8b4fe;
+}
+
+body.dark .card,
+body.dark .tool-card,
+body.dark .chat-box {
+    background: rgba(216,180,254,0.16);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(196,181,253,0.65);
+    color: white;
+    box-shadow: 0 5px 25px rgba(167,139,250,0.15);
+}
+
+body.dark .card:hover,
+body.dark .tool-card:hover {
+    box-shadow: 0 8px 30px rgba(0,120,255,0.22);
+}
+
+body.dark .card h3,
+body.dark .tool-card h3 {
+    color: #65baff;
+}
+
+body.dark .chat-messages {
+    background: #080f20;
+}
+
+body.dark .bot-message {
+    background: #1d3150;
+    color: white;
+}
+
+body.dark .user-message {
+    background: #174b88;
+    color: white;
+}
+
+body.dark .search input,
+body.dark .chat-input input {
+    background: #101c32;
+    color: white;
+    border: 1px solid #354866;
+}
+
+body.dark footer {
+    background: rgba(5,12,29,0.45);
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    .logo {
+        width: 130px;
+        height: 85px;
+    }
+
+    .logo img {
+        max-width: 130px;
+        max-height: 85px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .chat-input {
+        flex-wrap: wrap;
+    }
+}
+/* YOUR OLD CSS */
+footer {
+    padding: 20px;
+}
+
+/* PASTE THE NEW WELCOME SCREEN CSS BELOW THIS LINE */
+/* PASTE THE NEW WELCOME SCREEN CSS BELOW THIS LINE */
+
+/* ==========================================
+   VVN AI - LIGHT PURPLE THEME
+========================================== */
+
+/* Main cards */
+body.dark .card,
+body.dark .tool-card,
+body.dark .chat-box {
+    background: rgba(216, 180, 254, 0.16);
+    border: 1px solid rgba(216, 180, 254, 0.55);
+    color: #ffffff;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 5px 25px rgba(216, 180, 254, 0.15);
+}
+
+/* Headings */
+body.dark .card h3,
+body.dark .tool-card h3 {
+    color: #d8b4fe;
+}
+
+/* Buttons */
+body.dark button {
+    background: linear-gradient(135deg, #c4b5fd, #d8b4fe);
+    color: #2e1065;
+    border: 1px solid #e9d5ff;
+}
+
+/* Button hover */
+body.dark button:hover {
+    background: #e9d5ff;
+    box-shadow: 0 0 20px rgba(216, 180, 254, 0.5);
+}
+
+
+/* ==========================================
+   EVERYDAY AI - OCEAN BLUE LIGHT THEME
+   Dark mode purple remains unchanged
+========================================== */
+
+body:not(.dark) {
+    background:
+        radial-gradient(ellipse at 10% 15%, rgba(129,212,250,0.55), transparent 40%),
+        radial-gradient(ellipse at 90% 40%, rgba(79,195,247,0.35), transparent 42%),
+        radial-gradient(ellipse at 45% 95%, rgba(178,235,242,0.55), transparent 45%),
+        linear-gradient(135deg, #e0f7ff, #b3e5fc, #81d4fa);
+
+    background-attachment: fixed;
+    color: #0b2d4b;
+}
+
+body:not(.dark) header {
+    background: rgba(255,255,255,0.82);
+    border-bottom: 1px solid #81d4fa;
+}
+
+body:not(.dark) nav a {
+    color: #0288d1;
+}
+
+body:not(.dark) nav a:hover {
+    color: #00bcd4;
+}
+
+body:not(.dark) .hero {
+    background:
+        radial-gradient(circle at 50% 50%, rgba(79,195,247,0.25), transparent 65%);
+}
+
+body:not(.dark) .hero h1,
+body:not(.dark) .section h2 {
+    color: #075985;
+}
+
+body:not(.dark) .hero p {
+    color: #155e75;
+}
+
+body:not(.dark) button {
+    background: linear-gradient(135deg, #4fc3f7, #0288d1);
+    color: white;
+    border: 1px solid #81d4fa;
+}
+
+body:not(.dark) button:hover {
+    background: linear-gradient(135deg, #29b6f6, #0277bd);
+    box-shadow: 0 0 20px rgba(41,182,246,0.4);
+}
+
+body:not(.dark) .card,
+body:not(.dark) .tool-card,
+body:not(.dark) .chat-box {
+    background: rgba(179,229,252,0.32);
+    border: 1px solid rgba(129,212,250,0.7);
+    box-shadow: 0 5px 25px rgba(3,155,229,0.15);
+    backdrop-filter: blur(15px);
+}
+
+body:not(.dark) .card h3,
+body:not(.dark) .tool-card h3 {
+    color: #0277bd;
+}
+
+body:not(.dark) .card p,
+body:not(.dark) .tool-card p {
+    color: #155e75;
+}
+
+body:not(.dark) .ai-section {
+    background: rgba(129,212,250,0.18);
+}
+
+body:not(.dark) .chat-messages {
+    background: #e0f7ff;
+}
+
+body:not(.dark) .bot-message {
+    background: #b3e5fc;
+    color: #0b2d4b;
+}
+
+body:not(.dark) .user-message {
+    background: #4fc3f7;
+    color: #ffffff;
+}
+
+body:not(.dark) .search input,
+body:not(.dark) .chat-input input {
+    background: rgba(255,255,255,0.85);
+    border: 1px solid #81d4fa;
+    color: #0b2d4b;
+}
+
+body:not(.dark) footer {
+    background: rgba(129,212,250,0.25);
+}
+
+/* =================================================
+   EVERYDAY AI — OCEAN SKY PREMIUM BACKGROUND
+   Light Mode Only
+================================================= */
+
+body:not(.dark) {
+    position: relative;
+    isolation: isolate;
+    background: transparent !important;
+    color: #073763;
+}
+
+/* Main ocean-sky background */
+body:not(.dark)::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 5%,
+            rgba(255,255,255,0.95),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 5% 35%,
+            rgba(0,183,255,0.48),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 95% 55%,
+            rgba(80,190,255,0.42),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 50% 100%,
+            rgba(0,160,220,0.35),
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            #dff7ff 0%,
+            #a9e5ff 25%,
+            #d9f5ff 50%,
+            #80d4fa 75%,
+            #c9f1ff 100%
+        );
+}
+
+/* Flowing ocean waves */
+body:not(.dark)::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='none'%3E%3Cpath d='M-100 230 C180 80 300 390 580 300 S1000 160 1540 290' fill='none' stroke='white' stroke-opacity='.48' stroke-width='3'/%3E%3Cpath d='M-100 290 C200 140 360 450 650 350 S1100 220 1540 370' fill='none' stroke='%23ffffff' stroke-opacity='.35' stroke-width='2'/%3E%3Cpath d='M-100 500 C250 300 450 620 760 500 S1200 380 1540 530' fill='none' stroke='%23e5faff' stroke-opacity='.65' stroke-width='4'/%3E%3Cpath d='M-100 690 C250 490 480 800 800 660 S1200 560 1540 720' fill='none' stroke='white' stroke-opacity='.35' stroke-width='3'/%3E%3C/svg%3E");
+
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+/* Transparent welcome screen */
+body:not(.dark) #welcomeScreen {
+    background: transparent !important;
+}
+
+/* Transparent sections */
+body:not(.dark) .hero,
+body:not(.dark) .section,
+body:not(.dark) .ai-section {
+    background: transparent;
+}
+
+/* Ocean glass cards */
+body:not(.dark) .card,
+body:not(.dark) .tool-card,
+body:not(.dark) .chat-box {
+    background: rgba(255,255,255,0.38);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.75);
+    box-shadow: 0 8px 30px rgba(0,120,190,0.13);
+}
+
+/* Ocean blue headings */
+body:not(.dark) .card h3,
+body:not(.dark) .tool-card h3 {
+    color: #0077b6;
+}
+
+/* Ocean blue buttons */
+body:not(.dark) button {
+    background: linear-gradient(
+        135deg,
+        #38bdf8,
+        #0284c7,
+        #0759d8
+    );
+    color: white;
+    border: 1px solid rgba(255,255,255,0.65);
+    box-shadow: 0 5px 18px rgba(0,140,220,0.2);
+}
+
+body:not(.dark) button:hover {
+    background: linear-gradient(
+        135deg,
+        #0ea5e9,
+        #0369a1
+    );
+    box-shadow: 0 8px 25px rgba(0,140,220,0.35);
+}
+
+/* Ocean navigation */
+body:not(.dark) nav a {
+    color: #075985;
+}
+
+body:not(.dark) nav a:hover {
+    color: #0284c7;
+}
+
+/* Ocean text */
+body:not(.dark) .hero h1,
+body:not(.dark) .section h2 {
+    color: #073763;
+}
+
+body:not(.dark) .hero p,
+body:not(.dark) .card p,
+body:not(.dark) .tool-card p {
+    color: #155e75;
+}
+
+/* Ocean chat */
+body:not(.dark) .chat-messages {
+    background: rgba(224,247,255,0.8);
+}
+
+body:not(.dark) .bot-message {
+    background: #d0f0ff;
+    color: #073763;
+}
+
+body:not(.dark) .user-message {
+    background: #38bdf8;
+    color: white;
+}
+
+/* Header and footer */
+body:not(.dark) header {
+    background: rgba(230,248,255,0.72);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255,255,255,0.8);
+}
+
+body:not(.dark) footer {
+    background: rgba(210,240,255,0.45);
+}
+
+/* ==========================================
+   EVERYDAY AI HEADER BRANDING
+========================================== */
+
+header .logo {
+    width: auto;
+    height: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+header .logo-symbol {
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: -3px;
+    color: #0288d1;
+}
+
+header .logo-text {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #075985;
+    white-space: nowrap;
+}
+
+/* Dark mode branding */
+body.dark header .logo-symbol {
+    color: #c4b5fd;
+}
+
+body.dark header .logo-text {
+    color: #ffffff;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    header .logo-symbol {
+        font-size: 32px;
+    }
+
+    header .logo-text {
+        font-size: 21px;
+    }
+}
+
+
+
+
+
