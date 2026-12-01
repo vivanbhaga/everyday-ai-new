@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EVERYDAY AI</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dark">
+
+<!-- WELCOME SCREEN -->
+<section class="welcome-screen" id="welcomeScreen">
+
+    <div class="welcome-content">
+
+        <img src="images/everyday-ai-hero.png"
+             alt="VVN AI Logo"
+             class="welcome-logo">
+
+        <h1>EVERYDAY AI</h1>
+
+        <p class="welcome-tagline">
+            One Platform. Many Possibilities.
+        </p>
+
+        <p class="welcome-description">
+            Discover a smarter way to learn, create,
+            communicate and explore the world.
+        </p>
+
+        <button class="start-button" onclick="startJourney()">
+            START YOUR JOURNEY <span>→</span>
+        </button>
+
+        <div class="welcome-footer">
+            AI WITHOUT LIMITS
+        </div>
+
+    </div>
+</section>
+
+<!-- MAIN WEBSITE -->
+<div id="siteContent" hidden>
+
+<header>
+    <div class="logo">
+    <span class="logo-symbol">AI</span>
+    <span class="logo-text">EVERYDAY</span>
+</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#ai-central">AI Central</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <button id="themeToggle" onclick="toggleTheme()">
+        ☀️ Light Mode
+    </button>
+</header>
+
+<section class="hero" id="home">
+    <h1>AI for Everyone</h1>
+    <p>One platform. Many possibilities. Helping people around the world.</p>
+
+    <div class="search">
+        <input type="text" id="searchBox"
+        placeholder="Search services...">
+        <button onclick="searchServices()">Search</button>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+    <h2>Explore Our Services</h2>
+
+    <div class="services" id="serviceList">
+
+        <div class="card">
+            <h3>🤖 AI Central</h3>
+            <p>Your place for helpful AI tools and assistance.</p>
+            <button onclick="goToAI()">Explore AI</button>
+        </div>
+
+        <div class="card">
+            <h3>📚 Education</h3>
+            <p>Learn subjects, understand lessons and improve skills.</p>
+            <button onclick="goToSection('education')">Explore Education</button>
+        </div>
+
+        <div class="card">
+            <h3>💬 Communication</h3>
+            <p>Tools to help people communicate and connect.</p>
+            <button onclick="goToSection('communication')">Explore Communication</button>
+        </div>
+
+        <div class="card">
+            <h3>⚡ Productivity</h3>
+            <p>Organise tasks, ideas and everyday work.</p>
+            <button onclick="goToSection('productivity')">Explore Productivity</button>
+        </div>
+
+        <div class="card">
+            <h3>🌍 Knowledge</h3>
+            <p>Explore information and discover new things.</p>
+            <button onclick="goToSection('knowledge')">Explore Knowledge</button>
+        </div>
+
+        <div class="card">
+            <h3>🔬 Research</h3>
+            <p>Explore topics and support your research work.</p>
+            <button onclick="goToSection('research')">Explore Research</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- AI CENTRAL -->
+<section class="section ai-section" id="ai-central">
+
+    <h2>🤖 AI Central</h2>
+    <p>Welcome to your everyday AI destination.</p>
+
+    <div class="chat-box">
+        <h3>EVERYDAY AI Assistant</h3>
+
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot-message">
+                Hello! Welcome to EVERYDAY AI.
+                What would you like to explore?
+            </div>
+        </div>
+
+        <div class="chat-input">
+            <input type="text" id="userMessage"
+                   placeholder="Type your message..."
+                   onkeydown="if(event.key === 'Enter') sendMessage()">
+
+            <button onclick="sendMessage()">Send</button>
+        </div>
+
+        <p style="font-size:12px;color:gray;">
+            Powered by our AI connection.
+        </p>
+    </div>
+
+    <h2>Explore AI Tools</h2>
+
+    <div class="tool-grid">
+
+        <div class="tool-card">
+            <h3>✍️ Writing Assistant</h3>
+            <p>Explore tools that help with writing and ideas.</p>
+        </div>
+
+        <div class="tool-card">
+            <h3>🎨 Image AI</h3>
+            <p>Discover AI tools for creating images.</p>
+        </div>
+
+        <div class="tool-card">
+            <h3>📖 Learning AI</h3>
+            <p>Discover tools for learning and education.</p>
+        </div>
+
+        <div class="tool-card">
+            <h3>💡 Idea Generator</h3>
+            <p>Explore tools for brainstorming new ideas.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="section" id="about">
+    <h2>About EVERYDAY AI</h2>
+    <p>Our mission is to make useful technology accessible to everyone.</p>
+</section>
+
+<footer>
+    <p>© 2026 EVERYDAY AI. Built to help everyone.</p>
+</footer>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+
+function startJourney() {
+    document.getElementById("welcomeScreen").style.display = "none";
+    document.getElementById("siteContent").hidden = false;
+    window.scrollTo(0, 0);
+}
+
+function toggleTheme() {
+    document.body.classList.toggle("dark");
+
+    const button = document.getElementById("themeToggle");
+
+    if (document.body.classList.contains("dark")) {
+        button.innerText = "☀️ Light Mode";
+    } else {
+        button.innerText = "🌙 Dark Mode";
+    }
+}
+
+function searchServices() {
+    const searchText =
+        document.getElementById("searchBox").value.toLowerCase().trim();
+
+    const cards = document.querySelectorAll(".services .card");
+
+    cards.forEach(function(card) {
+        card.style.display =
+            card.innerText.toLowerCase().includes(searchText)
+            ? "block" : "none";
+    });
+}
+
+function goToAI() {
+    document.getElementById("ai-central").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function goToSection(id) {
+    const target = document.getElementById(id);
+
+    if (target) {
+        target.scrollIntoView({ behavior: "smooth" });
+    } else {
+        alert("This section is coming soon!");
+    }
+}
+
+/* REAL AI CONNECTION */
+
+async function sendMessage() {
+
+    const input = document.getElementById("userMessage");
+    const messages = document.getElementById("chatMessages");
+    const sendButton = document.querySelector(".chat-input button");
+
+    const text = input.value.trim();
+
+    if (!text || input.disabled) return;
+
+    const userDiv = document.createElement("div");
+    userDiv.className = "message user-message";
+    userDiv.textContent = text;
+    messages.appendChild(userDiv);
+
+    input.value = "";
+
+    const botDiv = document.createElement("div");
+    botDiv.className = "message bot-message";
+    botDiv.textContent = "EVERYDAY AI is thinking...";
+    messages.appendChild(botDiv);
+
+    input.disabled = true;
+    sendButton.disabled = true;
+
+    messages.scrollTop = messages.scrollHeight;
+
+    try {
+        const response = await fetch("/.netlify/functions/ai", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message: text
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "AI connection failed.");
+        }
+
+        botDiv.textContent = data.answer;
+
+    } catch (error) {
+        botDiv.textContent =
+            "Sorry! I couldn't connect to AI. Please try again later.";
+    }
+
+    input.disabled = false;
+    sendButton.disabled = false;
+    input.focus();
+
+    messages.scrollTop = messages.scrollHeight;
+}
+
+</script>
+
+</body>
+</html>
